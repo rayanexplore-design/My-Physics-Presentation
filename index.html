@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earth, Moon and The Sun — Grade 7 Science</title>
+
+<style>
+:root{
+  --space:#050817;
+  --blue:#4cc9f0;
+  --cyan:#72f1ff;
+  --yellow:#ffd166;
+  --red:#ff5c5c;
+  --green:#66e3a5;
+  --white:#f7fbff;
+  --muted:#b9c7df;
+  --card:rgba(255,255,255,.08);
+  --border:rgba(255,255,255,.15);
+}
+
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  font-family:"Segoe UI",Arial,sans-serif;
+  background:var(--space);
+  color:var(--white);
+}
+
+body{
+  position:relative;
+}
+
+/* ================= STAR FIELD ================= */
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background-image:
+    radial-gradient(circle at 10% 20%,white 0 1px,transparent 2px),
+    radial-gradient(circle at 25% 80%,white 0 1px,transparent 2px),
+    radial-gradient(circle at 42% 15%,white 0 1.2px,transparent 2px),
+    radial-gradient(circle at 67% 28%,white 0 1px,transparent 2px),
+    radial-gradient(circle at 83% 73%,white 0 1.3px,transparent 2px),
+    radial-gradient(circle at 92% 14%,white 0 1px,transparent 2px),
+    radial-gradient(circle at 57% 91%,white 0 1px,transparent 2px),
+    radial-gradient(circle at 6% 60%,white 0 1px,transparent 2px),
+    radial-gradient(circle at 72% 57%,white 0 1px,transparent 2px);
+  background-size:300px 300px;
+  opacity:.65;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(76,201,240,.08),transparent 45%),
+    radial-gradient(circle at 80% 20%,rgba(255,209,102,.07),transparent 30%);
+}
+
+/* ================= PRESENTATION ================= */
+
+.presentation{
+  position:relative;
+  z-index:1;
+  width:100vw;
+  height:100vh;
+}
+
+.slide{
+  position:absolute;
+  inset:0;
+  padding:5vh 7vw 8vh;
+  display:none;
+  overflow:hidden;
+}
+
+.slide.active{
+  display:block;
+  animation:slideIn .45s ease;
+}
+
+@keyframes slideIn{
+  from{
+    opacity:0;
+    transform:translateX(30px);
+  }
+  to{
+    opacity:1;
+    transform:translateX(0);
+  }
+}
+
+/* ================= TEXT ================= */
+
+.kicker{
+  color:var(--cyan);
+  font-size:clamp(13px,1.2vw,18px);
+  font-weight:800;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+
+h1{
+  font-size:clamp(42px,6vw,88px);
+  line-height:.98;
+  margin:0 0 20px;
+}
+
+h2{
+  font-size:clamp(32px,4vw,58px);
+  line-height:1;
+  margin:0 0 22px;
+}
+
+h3{
+  font-size:clamp(20px,2vw,30px);
+  margin:0 0 12px;
+}
+
+p,li{
+  font-size:clamp(15px,1.35vw,22px);
+  line-height:1.45;
+}
+
+.subtitle{
+  color:var(--muted);
+  font-size:clamp(18px,2vw,29px);
+  max-width:850px;
+}
+
+.highlight{color:var(--yellow)}
+.cyan{color:var(--cyan)}
+.red{color:var(--red)}
+.green{color:var(--green)}
+
+/* ================= CARDS ================= */
+
+.grid{
+  display:grid;
+  gap:20px;
+}
+
+.grid-2{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+.grid-3{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:22px;
+  backdrop-filter:blur(10px);
+}
+
+.card strong{
+  color:var(--yellow);
+}
+
+.big-card{
+  padding:30px;
+  border-radius:28px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(76,201,240,.12),
+      rgba(255,209,102,.06)
+    );
+  border:1px solid rgba(114,241,255,.2);
+}
+
+.icon{
+  font-size:clamp(35px,4vw,60px);
+  margin-bottom:8px;
+}
+
+/* ================= FOOTER ================= */
+
+.slide-number{
+  position:absolute;
+  right:4vw;
+  top:3vh;
+  color:rgba(255,255,255,.45);
+  font-weight:700;
+}
+
+.footer{
+  position:absolute;
+  bottom:2.5vh;
+  left:7vw;
+  right:7vw;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:rgba(255,255,255,.45);
+  font-size:13px;
+}
+
+/* ================= CONTROLS ================= */
+
+.controls{
+  position:fixed;
+  z-index:100;
+  bottom:20px;
+  right:25px;
+  display:flex;
+  gap:8px;
+}
+
+button{
+  border:1px solid rgba(255,255,255,.2);
+  background:rgba(10,20,45,.8);
+  color:white;
+  border-radius:12px;
+  width:46px;
+  height:42px;
+  cursor:pointer;
+  font-size:20px;
+  transition:.2s;
+}
+
+button:hover{
+  background:var(--blue);
+  color:#001018;
+  transform:translateY(-2px);
+}
+
+.progress{
+  position:fixed;
+  z-index:100;
+  left:0;
+  bottom:0;
+  height:4px;
+  background:linear-gradient(90deg,var(--blue),var(--yellow));
+  transition:width .3s ease;
+}
+
+/* =========================================================
+   SLIDE 1 — TITLE
+========================================================= */
+
+.title-slide{
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.title-slide.active{
+  display:flex;
+}
+
+/* =========================================================
+   SLIDE 2 — EARTH ROTATION
+========================================================= */
+
+.rotation-scene{
+  height:43vh;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.rotation-earth{
+  width:210px;
+  height:210px;
+  border-radius:50%;
+  position:relative;
+  overflow:hidden;
+
+  background:
+    radial-gradient(ellipse at 30% 28%,
+      rgba(255,255,255,.8) 0 3%,
+      transparent 4%),
+
+    radial-gradient(ellipse at 60% 60%,
+      #3da85f 0 7%,
+      transparent 8%),
+
+    radial-gradient(ellipse at 68% 45%,
+      #4caf68 0 9%,
+      transparent 10%),
+
+    radial-gradient(ellipse at 35% 62%,
+      #328d52 0 8%,
+      transparent 9%),
+
+    radial-gradient(ellipse at 48% 75%,
+      #3b9e5a 0 6%,
+      transparent 7%),
+
+    radial-gradient(ellipse at 82% 68%,
+      #3a9954 0 7%,
+      transparent 8%),
+
+    linear-gradient(
+      135deg,
+      #56d8f2 0%,
+      #238fc9 38%,
+      #0962a3 70%,
+      #063d73 100%
+    );
+
+  box-shadow:
+    inset -25px -20px 45px rgba(0,0,0,.45),
+    inset 20px 15px 30px rgba(255,255,255,.16),
+    0 0 35px rgba(76,201,240,.7),
+    0 0 80px rgba(76,201,240,.25);
+
+  /* IMPORTANT:
+     Earth on Slide 2 stays completely still.
+  */
+  animation:none;
+}
+
+.rotation-earth::before{
+  content:"";
+  position:absolute;
+  inset:0;
+
+  background:
+    linear-gradient(
+      165deg,
+      transparent 15%,
+      rgba(255,255,255,.28) 17%,
+      rgba(255,255,255,.08) 20%,
+      transparent 23%
+    ),
+    linear-gradient(
+      170deg,
+      transparent 42%,
+      rgba(255,255,255,.22) 45%,
+      rgba(255,255,255,.05) 48%,
+      transparent 51%
+    ),
+    linear-gradient(
+      165deg,
+      transparent 70%,
+      rgba(255,255,255,.18) 73%,
+      transparent 77%
+    );
+
+  border-radius:50%;
+}
+
+.rotation-earth::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 38%,
+      rgba(0,0,0,.12) 52%,
+      rgba(0,0,0,.5) 100%
+    );
+}
+
+.axis{
+  position:absolute;
+  width:3px;
+  height:310px;
+  background:rgba(255,255,255,.55);
+  transform:rotate(-20deg);
+}
+
+.arrow{
+  position:absolute;
+  font-size:60px;
+  color:var(--yellow);
+  animation:pulse 1.5s infinite;
+}
+
+.arrow.left{left:12%}
+.arrow.right{right:12%}
+
+@keyframes pulse{
+  50%{
+    opacity:.4;
+    transform:scale(1.1);
+  }
+}
+
+/* =========================================================
+   SLIDE 3 — FOUCAULT
+========================================================= */
+
+.pendulum{
+  height:300px;
+  position:relative;
+  overflow:hidden;
+}
+
+.pendulum-system{
+  position:absolute;
+  width:100%;
+  height:270px;
+  left:0;
+  top:0;
+
+  animation:
+    pendulumSwing
+    2.2s
+    ease-in-out
+    infinite
+    alternate;
+}
+
+.pendulum-line{
+  position:absolute;
+  left:50%;
+  top:0;
+  width:3px;
+  height:240px;
+  background:#ddd;
+  transform-origin:top center;
+}
+
+.pendulum-ball{
+  position:absolute;
+  left:calc(50% - 15px);
+  top:230px;
+  width:30px;
+  height:30px;
+
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      white,
+      #c7d2e4 45%,
+      #65748b
+    );
+
+  border-radius:50%;
+  box-shadow:0 0 12px rgba(255,255,255,.3);
+}
+
+@keyframes pendulumSwing{
+  from{transform:rotate(-18deg)}
+  to{transform:rotate(18deg)}
+}
+
+/* =========================================================
+   SLIDE 4 — REVOLUTION
+========================================================= */
+
+.orbit-scene{
+  position:relative;
+  height:48vh;
+  min-height:300px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.sun{
+  width:130px;
+  height:130px;
+  border-radius:50%;
+
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      #fff8a8,
+      #ffd166 45%,
+      #ff8c00
+    );
+
+  box-shadow:
+    0 0 30px #ffd166,
+    0 0 80px rgba(255,174,0,.55);
+
+  position:absolute;
+  z-index:3;
+}
+
+.earth-orbit{
+  width:500px;
+  height:300px;
+  border:2px dashed rgba(114,241,255,.35);
+  border-radius:50%;
+  position:absolute;
+  animation:orbitSpin 12s linear infinite;
+}
+
+.earth{
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  position:absolute;
+  top:50%;
+  right:-36px;
+  transform:translateY(-50%);
+
+  background:
+    radial-gradient(
+      ellipse at 30% 30%,
+      #66e3a5 0 10%,
+      transparent 11%
+    ),
+    radial-gradient(
+      ellipse at 65% 60%,
+      #5acb78 0 15%,
+      transparent 16%
+    ),
+    linear-gradient(
+      135deg,
+      #72eaff,
+      #1475d1 55%,
+      #063b7c
+    );
+
+  box-shadow:0 0 22px rgba(76,201,240,.65);
+}
+
+@keyframes orbitSpin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+
+/* =========================================================
+   ECLIPSES
+========================================================= */
+
+.eclipse{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:40px;
+  min-height:250px;
+}
+
+.body-sun,
+.body-earth,
+.body-moon{
+  border-radius:50%;
+  flex-shrink:0;
+}
+
+.body-sun{
+  width:120px;
+  height:120px;
+  background:#ffd166;
+  box-shadow:0 0 45px #ffae00;
+}
+
+.body-earth{
+  width:85px;
+  height:85px;
+
+  background:
+    radial-gradient(
+      ellipse at 65% 60%,
+      #66e3a5 0 17%,
+      transparent 18%
+    ),
+    radial-gradient(
+      ellipse at 30% 30%,
+      #55c87b 0 12%,
+      transparent 13%
+    ),
+    #1688d9;
+
+  box-shadow:0 0 20px #4cc9f0;
+}
+
+.body-moon{
+  width:42px;
+  height:42px;
+
+  background:
+    radial-gradient(
+      circle at 30% 30%,
+      #ddd,
+      #aaa 50%,
+      #666
+    );
+
+  box-shadow:0 0 12px #ccc;
+}
+
+.shadow{
+  height:40px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0,0,0,0),
+      rgba(0,0,0,.8),
+      rgba(0,0,0,0)
+    );
+  flex:1;
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.compare{
+  width:100%;
+  border-collapse:collapse;
+  font-size:clamp(13px,1.1vw,18px);
+}
+
+.compare th,
+.compare td{
+  padding:13px;
+  border-bottom:1px solid rgba(255,255,255,.12);
+  text-align:left;
+}
+
+.compare th{
+  color:var(--yellow);
+}
+
+/* =========================================================
+   MYTH / TRUTH
+========================================================= */
+
+.myth{
+  border-left:6px solid var(--red);
+  background:rgba(255,92,92,.1);
+  padding:20px 25px;
+  border-radius:15px;
+}
+
+.truth{
+  border-left:6px solid var(--green);
+  background:rgba(102,227,165,.1);
+  padding:20px 25px;
+  border-radius:15px;
+}
+
+/* =========================================================
+   SUMMARY
+========================================================= */
+
+.summary-item{
+  text-align:center;
+  padding:20px;
+}
+
+.summary-item .symbol{
+  font-size:60px;
+  margin-bottom:10px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:800px){
+
+  .slide{
+    padding:4vh 5vw 8vh;
+  }
+
+  .grid-2,
+  .grid-3{
+    grid-template-columns:1fr;
+  }
+
+  .earth-orbit{
+    width:330px;
+    height:210px;
+  }
+
+  .card{
+    padding:15px;
+  }
+
+  .footer{
+    left:5vw;
+    right:5vw;
+  }
+
+  .controls{
+    bottom:12px;
+    right:12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="presentation">
+
+<!-- =====================================================
+     SLIDE 1 — TITLE
+===================================================== -->
+
+<section class="slide title-slide active">
+
+  <div>
+
+    <div class="kicker">
+      Grade 7 • Science
+    </div>
+
+    <h1>
+      🌌 Earth, Moon<br>
+      <span class="highlight">and The Sun</span>
+    </h1>
+
+    <p class="subtitle">
+      Earth's Rotation, Revolution, and Eclipses
+    </p>
+
+    <p class="subtitle">
+      Understanding the Cosmic Dance of the Earth,
+      Moon, and Sun
+    </p>
+
+    <div class="card">
+
+      🔄 Rotation
+      &nbsp; • &nbsp;
+      ☀️ Revolution
+      &nbsp; • &nbsp;
+      🌑 Eclipses
+
+    </div>
+
+  </div>
+
+  <div class="slide-number">
+    01 / 08
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     SLIDE 2 — ROTATION
+===================================================== -->
+
+<section class="slide">
+
+  <div class="kicker">
+    01 — Rotation
+  </div>
+
+  <h2>
+    🔄 Earth is
+    <span class="highlight">spinning!</span>
+  </h2>
+
+  <div class="grid grid-2">
+
+    <div>
+
+      <div class="card">
+
+        <h3>🌍 Core Concept</h3>
+
+        <p>
+          Earth rotates around its imaginary axis
+          <strong>from West → East</strong>.
+        </p>
+
+        <p>
+          ⏱️ One complete rotation takes about
+          <strong>24 hours</strong>.
+        </p>
+
+      </div>
+
+      <br>
+
+      <div class="big-card">
+
+        <h3>🎠 Merry-Go-Round Analogy</h3>
+
+        <p>
+          Imagine sitting on a merry-go-round.
+        </p>
+
+        <ul>
+
+          <li>
+            You turn
+            <strong>anti-clockwise</strong>.
+          </li>
+
+          <li>
+            Stationary objects appear to move
+            <strong>clockwise</strong>.
+          </li>
+
+          <li>
+            You are actually the one moving!
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+
+    <div class="rotation-scene">
+
+      <div class="arrow left">←</div>
+
+      <div class="axis"></div>
+
+      <!-- EARTH: STATIC ON SLIDE 2 -->
+      <div class="rotation-earth"></div>
+
+      <div class="arrow right">→</div>
+
+    </div>
+
+  </div>
+
+
+  <div class="truth">
+
+    ⭐ <strong>KEY TAKEAWAY:</strong>
+
+    Day and night are caused by Earth's rotation,
+    not by the Sun travelling around Earth each day.
+
+  </div>
+
+
+  <div class="footer">
+
+    <span>
+      🌅 Sunrise → East &nbsp; | &nbsp;
+      Sunset → West
+    </span>
+
+    <span>02 / 08</span>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     SLIDE 3 — HISTORY
+===================================================== -->
+
+<section class="slide">
+
+  <div class="kicker">
+    02 — Historical Insights
+  </div>
+
+  <h2>
+    🧠 How did we
+    <span class="cyan">prove</span>
+    Earth rotates?
+  </h2>
+
+
+  <div class="grid grid-2">
+
+    <div class="card">
+
+      <div class="icon">🇮🇳</div>
+
+      <h3>
+        Aryabhata's Moving Boat
+      </h3>
+
+      <p>
+        More than 1,500 years ago, Indian astronomer
+        <strong>Aryabhata</strong> used a clever analogy.
+      </p>
+
+      <p>
+        Imagine sitting in a boat moving forward.
+        Nearby trees seem to move
+        <strong>backwards</strong>.
+      </p>
+
+      <div class="big-card">
+
+        🚤 <strong>Boat moves</strong>
+
+        <br><br>
+
+        🌳 Trees appear to move backwards
+
+        <br><br>
+
+        🌍 Earth moves →
+        stars appear to move westward
+
+      </div>
+
+    </div>
+
+
+    <div class="card">
+
+      <div class="icon">🎢</div>
+
+      <h3>
+        Foucault's Pendulum
+      </h3>
+
+      <p>
+        In the 19th century, French physicist
+        <strong>Léon Foucault</strong> created a physical
+        demonstration of Earth's rotation.
+      </p>
+
+
+      <div class="pendulum">
+
+        <div class="pendulum-system">
+
+          <div class="pendulum-line"></div>
+
+          <div class="pendulum-ball"></div>
+
+        </div>
+
+      </div>
+
+
+      <p class="cyan">
+
+        The pendulum keeps its swing direction
+        while Earth rotates beneath it.
+
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <div class="card" style="margin-top:18px">
+
+    🇮🇳 <strong>India connection:</strong>
+
+    A 22-metre Foucault pendulum in the
+    Parliament building in New Delhi demonstrates
+    Earth's rotation.
+
+  </div>
+
+
+  <div class="footer">
+
+    <span>
+      From ancient observation to modern experiment 🔬
+    </span>
+
+    <span>03 / 08</span>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     SLIDE 4 — REVOLUTION
+===================================================== -->
+
+<section class="slide">
+
+  <div class="kicker">
+    03 — Revolution
+  </div>
+
+  <h2>
+    ☀️ Earth doesn't just spin —
+    <span class="highlight">it travels!</span>
+  </h2>
+
+
+  <div class="grid grid-2">
+
+    <div>
+
+      <div class="card">
+
+        <h3>🔄 Rotation</h3>
+
+        <p>
+          Earth spins on its axis.
+        </p>
+
+        <p class="highlight">
+          ≈ 24 hours → ONE DAY
+        </p>
+
+      </div>
+
+      <br>
+
+      <div class="card">
+
+        <h3>🛰️ Revolution</h3>
+
+        <p>
+          Earth travels around the Sun.
+        </p>
+
+        <p class="highlight">
+          ≈ 365¼ days → ONE YEAR
+        </p>
+
+      </div>
+
+      <br>
+
+      <div class="truth">
+
+        ⭐ Rotation changes our view during a day.
+        Revolution changes our viewpoint over a year.
+
+      </div>
+
+    </div>
+
+
+    <div class="orbit-scene">
+
+      <div class="sun"></div>
+
+      <div class="earth-orbit">
+
+        <div class="earth"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="big-card">
+
+    <h3>
+      🌌 Why do different constellations appear
+      during the year?
+    </h3>
+
+    <p>
+      As Earth travels around the Sun, we face
+      different directions into space. Therefore,
+      different star patterns become visible at
+      different times of the year.
+    </p>
+
+    <p>
+      🎯 <strong>Analogy:</strong>
+      Walking around a stadium lets you see
+      different sections of the audience behind you.
+    </p>
+
+  </div>
+
+
+  <div class="footer">
+
+    <span>
+      Earth is our moving spaceship 🚀
+    </span>
+
+    <span>04 / 08</span>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     SLIDE 5 — SEASONS
+===================================================== -->
+
+<section class="slide">
+
+  <div class="kicker">
+    04 — Seasons
+  </div>
+
+  <h2>
+    🌡️ The Science of
+    <span class="highlight">Seasons</span>
+  </h2>
+
+
+  <div class="grid grid-2">
+
+    <div>
+
+      <div class="big-card">
+
+        <h3>🌍 It's the TILT!</h3>
+
+        <p>
+          Earth's axis is tilted by about
+          <strong>23.5°</strong>.
+        </p>
+
+        <p>
+          As Earth revolves around the Sun,
+          this tilt changes the angle at which
+          sunlight reaches each hemisphere.
+        </p>
+
+      </div>
+
+      <br>
+
+      <div class="grid grid-2">
+
+        <div class="card">
+
+          <div class="icon">☀️</div>
+
+          <h3>Summer</h3>
+
+          <p>
+            More direct sunlight +
+            longer days.
+          </p>
+
+        </div>
+
+
+        <div class="card">
+
+          <div class="icon">❄️</div>
+
+          <h3>Winter</h3>
+
+          <p>
+            Less direct sunlight +
+            shorter days.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div>
+
+      <div class="myth">
+
+        <h3>🚨 MYTH BUSTER</h3>
+
+        <p>
+          ❌ “Summer happens because Earth is
+          closer to the Sun.”
+        </p>
+
+      </div>
+
+      <br>
+
+      <div class="truth">
+
+        <h3>✅ THE TRUTH</h3>
+
+        <p>
+          Earth is actually closest to the Sun in
+          <strong>early January</strong>.
+        </p>
+
+        <p>
+          That's Northern Hemisphere winter!
+        </p>
+
+        <p>
+          The main reason for seasons is Earth's
+          <strong>23.5° axial tilt</strong>.
+        </p>
+
+      </div>
+
+      <br>
+
+      <div class="card">
+
+        <h3>🌗 Solstice vs Equinox</h3>
+
+        <p>
+          ☀️ <strong>Solstice:</strong>
+          Longest or shortest day.
+        </p>
+
+        <p>
+          🌗 <strong>Equinox:</strong>
+          Day and night are approximately equal.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="footer">
+
+    <span>
+      Remember: TILT → SUNLIGHT ANGLE → SEASONS
+    </span>
+
+    <span>05 / 08</span>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     SLIDE 6 — SOLAR ECLIPSE
+===================================================== -->
+
+<section class="slide">
+
+  <div class="kicker">
+    05 — Solar Eclipse
+  </div>
+
+  <h2>
+    🌑 How can a tiny Moon hide
+    the giant Sun?
+  </h2>
+
+
+  <div class="grid grid-2">
+
+    <div>
+
+      <div class="eclipse">
+
+        <div class="body-sun"></div>
+
+        <div class="shadow"></div>
+
+        <div class="body-moon"></div>
+
+        <div class="shadow"></div>
+
+        <div class="body-earth"></div>
+
+      </div>
+
+      <p style="
+        text-align:center;
+        font-size:24px;
+      ">
+        ☀️ → 🌑 → 🌍
+      </p>
+
+    </div>
+
+
+    <div>
+
+      <div class="big-card">
+
+        <h3>👍 The Thumb Trick</h3>
+
+        <p>
+          Hold your thumb close to your eye.
+          Ask a friend to stand about 5 metres away.
+        </p>
+
+        <p>
+          Your tiny thumb can appear large enough
+          to cover your friend's head!
+        </p>
+
+        <p>
+          That's
+          <strong>apparent size</strong>.
+        </p>
+
+      </div>
+
+      <br>
+
+      <div class="card">
+
+        <h3>🌑 Solar Eclipse</h3>
+
+        <p>
+          The Moon passes between the Sun and Earth
+          and casts a shadow onto Earth.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="card">
+
+    <h3>🔬 Projection Activity</h3>
+
+    <p>
+      A safe classroom demonstration can use
+      sunlight projected onto a screen or wall.
+      This lets students observe the projected
+      light pattern without directly viewing the Sun.
+    </p>
+
+  </div>
+
+
+  <div class="footer">
+
+    <span>
+      Apparent size depends on both size AND distance.
+    </span>
+
+    <span>06 / 08</span>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     SLIDE 7 — LUNAR ECLIPSE
+===================================================== -->
+
+<section class="slide">
+
+  <div class="kicker">
+    06 — Lunar Eclipse
+  </div>
+
+  <h2>
+    🌕 Earth's
+    <span class="red">shadow</span>
+    reaches the Moon
+  </h2>
+
+
+  <div class="eclipse">
+
+    <div class="body-sun"></div>
+
+    <div class="shadow"></div>
+
+    <div class="body-earth"></div>
+
+    <div class="shadow"></div>
+
+    <div class="body-moon"></div>
+
+  </div>
+
+
+  <div style="
+    text-align:center;
+    font-size:28px;
+    margin-top:-20px;
+  ">
+    ☀️ → 🌍 → 🌕
+  </div>
+
+
+  <br>
+
+
+  <table class="compare">
+
+    <tr>
+
+      <th>☀️ Solar Eclipse</th>
+
+      <th>🌕 Lunar Eclipse</th>
+
+    </tr>
+
+    <tr>
+
+      <td>
+        Moon between Sun & Earth
+      </td>
+
+      <td>
+        Earth between Sun & Moon
+      </td>
+
+    </tr>
+
+    <tr>
+
+      <td>
+        Moon's shadow falls on Earth
+      </td>
+
+      <td>
+        Earth's shadow falls on Moon
+      </td>
+
+    </tr>
+
+    <tr>
+
+      <td>
+        Seen from a relatively small region
+      </td>
+
+      <td>
+        Visible from a much larger part of Earth
+      </td>
+
+    </tr>
+
+    <tr>
+
+      <td>
+        Occurs at new moon
+      </td>
+
+      <td>
+        Occurs at full moon
+      </td>
+
+    </tr>
+
+  </table>
+
+
+  <div class="big-card" style="margin-top:20px">
+
+    <h3>
+      🌍 Why can more people see a lunar eclipse?
+    </h3>
+
+    <p>
+      Earth's shadow falls across the Moon, and people
+      on much of Earth's night side can see the event
+      when the Moon is above their horizon.
+    </p>
+
+  </div>
+
+
+  <div class="footer">
+
+    <span>
+      Solar = Moon's shadow • Lunar = Earth's shadow
+    </span>
+
+    <span>07 / 08</span>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     SLIDE 8 — SUMMARY
+===================================================== -->
+
+<section class="slide">
+
+  <div class="kicker">
+    07 — Final Review
+  </div>
+
+  <h2>
+    🌌 The
+    <span class="highlight">Cosmic Clockwork</span>
+  </h2>
+
+
+  <div class="grid grid-3">
+
+    <div class="card summary-item">
+
+      <div class="symbol">🔄</div>
+
+      <h3>ROTATION</h3>
+
+      <p class="highlight">
+        ≈ 24 hours
+      </p>
+
+      <p>
+        Earth spins on its axis.
+      </p>
+
+      <p>
+        ➜ Day & Night
+      </p>
+
+    </div>
+
+
+    <div class="card summary-item">
+
+      <div class="symbol">☀️</div>
+
+      <h3>REVOLUTION</h3>
+
+      <p class="highlight">
+        ≈ 365¼ days
+      </p>
+
+      <p>
+        Earth travels around the Sun.
+      </p>
+
+      <p>
+        ➜ Year + changing night sky
+      </p>
+
+    </div>
+
+
+    <div class="card summary-item">
+
+      <div class="symbol">🌑</div>
+
+      <h3>ECLIPSES</h3>
+
+      <p class="highlight">
+        Special alignments
+      </p>
+
+      <p>
+        Sun, Earth and Moon line up.
+      </p>
+
+      <p>
+        ➜ Shadows in space
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <br>
+
+
+  <div class="big-card" style="text-align:center">
+
+    <h3>💫 The Big Picture</h3>
+
+    <p style="font-size:clamp(18px,2vw,28px)">
+      <strong>Earth is never still.</strong>
+    </p>
+
+    <p>
+      It spins. It travels. It tilts.
+      And it dances with the Moon and Sun.
+    </p>
+
+  </div>
+
+
+  <div style="
+    position:absolute;
+    bottom:6vh;
+    left:0;
+    right:0;
+    text-align:center;
+    font-size:clamp(18px,2vw,27px);
+    font-weight:800;
+    color:#ffd166;
+  ">
+    Presented by: Rayan Shaikh, C4A
+  </div>
+
+
+  <div class="slide-number">
+    08 / 08
+  </div>
+
+</section>
+
+</div>
+
+
+<!-- ================= NAVIGATION ================= -->
+
+<div class="controls">
+
+  <button id="prev" aria-label="Previous slide">
+    ←
+  </button>
+
+  <button id="next" aria-label="Next slide">
+    →
+  </button>
+
+</div>
+
+<div class="progress" id="progress"></div>
+
+
+<script>
+
+const slides =
+  document.querySelectorAll(".slide");
+
+const nextBtn =
+  document.getElementById("next");
+
+const prevBtn =
+  document.getElementById("prev");
+
+const progress =
+  document.getElementById("progress");
+
+let current = 0;
+
+
+/* ================= SHOW SLIDE ================= */
+
+function showSlide(index){
+
+  if(index < 0){
+    index = slides.length - 1;
+  }
+
+  if(index >= slides.length){
+    index = 0;
+  }
+
+  slides[current].classList.remove("active");
+
+  current = index;
+
+  slides[current].classList.add("active");
+
+  updateProgress();
+}
+
+
+/* ================= PROGRESS ================= */
+
+function updateProgress(){
+
+  const percentage =
+    ((current + 1) / slides.length) * 100;
+
+  progress.style.width =
+    percentage + "%";
+}
+
+
+/* ================= BUTTONS ================= */
+
+nextBtn.addEventListener("click",()=>{
+  showSlide(current + 1);
+});
+
+prevBtn.addEventListener("click",()=>{
+  showSlide(current - 1);
+});
+
+
+/* ================= KEYBOARD ================= */
+
+document.addEventListener("keydown",(event)=>{
+
+  if(
+    event.key === "ArrowRight" ||
+    event.key === " " ||
+    event.key === "PageDown"
+  ){
+
+    event.preventDefault();
+
+    showSlide(current + 1);
+  }
+
+
+  if(
+    event.key === "ArrowLeft" ||
+    event.key === "PageUp"
+  ){
+
+    event.preventDefault();
+
+    showSlide(current - 1);
+  }
+
+});
+
+
+/* ================= TOUCH / SWIPE ================= */
+
+let touchStartX = 0;
+
+document.addEventListener("touchstart",(event)=>{
+
+  touchStartX =
+    event.changedTouches[0].screenX;
+
+});
+
+document.addEventListener("touchend",(event)=>{
+
+  const touchEndX =
+    event.changedTouches[0].screenX;
+
+  const difference =
+    touchEndX - touchStartX;
+
+  if(Math.abs(difference) < 50){
+    return;
+  }
+
+  if(difference < 0){
+    showSlide(current + 1);
+  }else{
+    showSlide(current - 1);
+  }
+
+});
+
+
+/* ================= START ================= */
+
+updateProgress();
+
+</script>
+
+</body>
+</html>
